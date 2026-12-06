@@ -157,6 +157,15 @@
         .link-btn { background: none; border: 0; color: var(--violet-soft); font-weight: 600; font-size: .9rem; cursor: pointer; white-space: nowrap; }
         .link-btn:hover { color: #fff; }
 
+        /* Activity sheet subject sub-tabs */
+        .subtabs { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1.75rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+        .subtab-btn { padding: .4rem .9rem; border-radius: 999px; font-size: .82rem; font-weight: 500; color: #b9b7cc; background: rgba(255,255,255,.04); border: 1px solid var(--line); cursor: pointer; transition: all .25s ease; }
+        .subtab-btn:hover { background: rgba(167,139,250,.15); border-color: rgba(167,139,250,.35); color: #fff; }
+        .subtab-btn[aria-selected="true"] { background: rgba(124,58,237,.35); border-color: var(--violet); color: #fff; }
+        .subtab-btn .n { margin-left: .3rem; font-size: .68rem; opacity: .7; }
+        .subtab-btn .soon { margin-left: .35rem; font-size: .6rem; text-transform: uppercase; letter-spacing: .06em; color: #fbbf24; }
+        .coming-soon { border-radius: 14px; padding: 2.25rem 1.25rem; text-align: center; color: var(--muted); font-size: .92rem; }
+
         .post { border-radius: 18px; overflow: hidden; }
         .post-img { display: block; width: 100%; border: 0; padding: 0; cursor: pointer; background: rgba(0,0,0,.3); }
         .post-img img { width: 100%; height: 280px; object-fit: contain; display: block; }
@@ -614,15 +623,40 @@
         ---------------------------------------------------------------- */
         const CATEGORIES = [
             {
-                id: 'vacation', label: 'Vacation Homework',
-                desc: 'Comprehensive vacation homework booklets designed for students to stay engaged during breaks.',
+                id: 'activity', label: 'Activity Sheet', subTabs: true,
+                desc: 'Subject-wise activity sheets for Islamiat, Urdu, Math, English and Drawing.',
                 groups: [
-                    { title: 'Grade 6', items: [
-                        { src: 'Grade_6.webp', title: 'Vacation Homework — Grade 6', feat: true }
+                    { id: 'islamiat', title: 'Islamiat', items: [
+                        { src: 'Kalma.png', title: 'Kalma', pdf: 'kalma.pdf', feat: true }
                     ]},
-                    { title: 'Grade 7', items: [
-                        { src: 'Grade_7.webp', title: 'Vacation Homework — Grade 7', feat: true }
+                    { id: 'urdu', title: 'Urdu', comingSoon: true, items: [] },
+                    { id: 'math', title: 'Math', items: [
+                        { src: 'math-activity1.png', title: 'Math Activity 1', feat: true },
+                        { src: 'math-activity2-thumb.webp', title: 'Math Activity 2', pdf: 'math-activity2.pdf', feat: true }
+                    ]},
+                    { id: 'english', title: 'English', items: [
+                        { src: 'english-activity-thumb.webp', title: 'English Activity', pdf: 'english-activity.pdf', feat: true }
+                    ]},
+                    { id: 'drawing', title: 'Drawing', items: [
+                        { src: 'drawing-activity-thumb.webp', title: 'Drawing Activity', pdf: 'drawing-activity.pdf', feat: true }
                     ]}
+                ]
+            },
+            {
+                id: 'paper', label: 'Papers',
+                desc: 'Mid Term Examination papers for Class 1 across English, Math & Urdu, plus class papers for Classes 1, 2 and 8.',
+                groups: [
+                    { title: 'English Paper 2', items: [1,2,3,4].map(n => ({ src: 'eng-pp2-' + n + '.webp', title: 'English Paper 2 — Page ' + n, feat: n === 1 })) },
+                    { title: 'Math Paper 1',    items: [1,2,3].map(n => ({ src: 'math-pp1-' + n + '.webp', title: 'Math Paper 1 — Page ' + n, feat: n === 1 })) },
+                    { title: 'Math Paper 2',    items: [1,2,3,4].map(n => ({ src: 'math-pp2-' + n + '.webp', title: 'Math Paper 2 — Page ' + n })) },
+                    { title: 'Urdu KG1',        items: [1,2].map(n => ({ src: 'urdu-kg1-' + n + '.webp', title: 'Urdu KG1 — Page ' + n })) },
+                    { title: 'Urdu KG2',        items: [1,2,3,4].map(n => ({ src: 'urdu-kg2-' + n + '.webp', title: 'Urdu KG2 — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 1 — English',  items: [1,2,3,4].map(n => ({ src: 'class-1-eng-' + n + '.webp', title: 'Class 1 English — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 2 — English',  items: [1,2,3,4].map(n => ({ src: 'class-2-eng-' + n + '.webp', title: 'Class 2 English — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 1 — Computer', items: [1,2].map(n => ({ src: 'class-1-computer-' + n + '.webp', title: 'Class 1 Computer — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 2 — Computer', items: [1,2].map(n => ({ src: 'class-2-computer-' + n + '.webp', title: 'Class 2 Computer — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 8 — Chemistry', items: [1,2].map(n => ({ src: 'class-8-chemistry-' + n + '.webp', title: 'Class 8 Chemistry — Page ' + n, feat: n === 1 })) },
+                    { title: 'Class 8 — Computer', items: [1,2].map(n => ({ src: 'class-8-computer-' + n + '.webp', title: 'Class 8 Computer — Page ' + n, feat: n === 1 })) }
                 ]
             },
             {
@@ -639,34 +673,6 @@
                 extra: 'syllabus'
             },
             {
-                id: 'monthlytest', label: 'Monthly Tests',
-                desc: 'Monthly tests for Science and Social Studies.',
-                groups: [
-                    { title: '', items: [
-                        { src: 'Monthly_test_sci.webp', title: 'Science — Class 2', feat: true },
-                        { src: 'monthly_test_sst.webp', title: 'SST — Monthly Test', feat: true }
-                    ]}
-                ]
-            },
-            {
-                id: 'paper', label: 'Papers',
-                desc: 'Mid Term Examination papers for Class 1 across English, Math & Urdu.',
-                groups: [
-                    { title: 'English Paper 2', items: [1,2,3,4].map(n => ({ src: 'eng-pp2-' + n + '.webp', title: 'English Paper 2 — Page ' + n, feat: n === 1 })) },
-                    { title: 'Math Paper 1',    items: [1,2,3].map(n => ({ src: 'math-pp1-' + n + '.webp', title: 'Math Paper 1 — Page ' + n, feat: n === 1 })) },
-                    { title: 'Math Paper 2',    items: [1,2,3,4].map(n => ({ src: 'math-pp2-' + n + '.webp', title: 'Math Paper 2 — Page ' + n })) },
-                    { title: 'Urdu KG1',        items: [1,2].map(n => ({ src: 'urdu-kg1-' + n + '.webp', title: 'Urdu KG1 — Page ' + n })) },
-                    { title: 'Urdu KG2',        items: [1,2,3,4].map(n => ({ src: 'urdu-kg2-' + n + '.webp', title: 'Urdu KG2 — Page ' + n, feat: n === 1 })) }
-                ]
-            },
-            {
-                id: 'result', label: 'Results',
-                desc: 'Monthly test result report.',
-                groups: [
-                    { title: '', items: [ { src: 'result.webp', title: 'Monthly Test Result', feat: true } ] }
-                ]
-            },
-            {
                 id: 'preprimary', label: 'Pre-Primary',
                 desc: 'Fun learning activities and worksheets for pre-primary kids.',
                 groups: [
@@ -678,13 +684,50 @@
                 ]
             },
             {
+                id: 'vacation', label: 'Vacation Homework',
+                desc: 'Comprehensive vacation homework booklets designed for students to stay engaged during breaks.',
+                groups: [
+                    { title: 'Grade 6', items: [
+                        { src: 'Grade_6.webp', title: 'Vacation Homework — Grade 6', feat: true }
+                    ]},
+                    { title: 'Grade 7', items: [
+                        { src: 'Grade_7.webp', title: 'Vacation Homework — Grade 7', feat: true }
+                    ]}
+                ]
+            },
+            {
+                id: 'monthlytest', label: 'Monthly Tests',
+                desc: 'Monthly tests for Science and Social Studies.',
+                groups: [
+                    { title: '', items: [
+                        { src: 'Monthly_test_sci.webp', title: 'Science — Class 2', feat: true },
+                        { src: 'monthly_test_sst.webp', title: 'SST — Monthly Test', feat: true }
+                    ]}
+                ]
+            },
+            {
+                id: 'result', label: 'Results',
+                desc: 'Monthly test result report.',
+                groups: [
+                    { title: '', items: [ { src: 'result.webp', title: 'Monthly Test Result', feat: true } ] }
+                ]
+            },
+            {
                 id: 'socialmedia', label: 'Social Media', type: 'posts',
                 desc: 'Creative posts designed for school social media pages.',
                 posts: [
                     { src: 'summer-vacation.webp', title: 'Summer Vacation — Social Media Post', meta: 'Announcement · Summer 2026',
                       caption: '☀️ Summer Vacations Announced! Wishing all our students a safe and happy holiday. 🌞' },
                     { src: 'reopen-school.webp', title: 'School Reopening — Social Media Post', meta: 'Announcement · School Reopening',
-                      caption: '🏫 School Reopening! Welcome back, dear students. Let\'s begin the new session with fresh energy and big goals. 📚' }
+                      caption: '🏫 School Reopening! Welcome back, dear students. Let\'s begin the new session with fresh energy and big goals. 📚' },
+                    { src: 'post-ads1.webp', title: 'School Ad — Post 1', meta: 'Advertisement · School Promotion',
+                      caption: '📢 Quality education with a caring environment — admissions open now! Join us for a brighter future. 🎓' },
+                    { src: 'post-ads2.webp', title: 'School Ad — Post 2', meta: 'Advertisement · School Promotion',
+                      caption: '🌟 Give your child the best start. Modern learning, dedicated teachers and a safe campus. Enroll today! ✨' },
+                    { src: 'post-ads3.webp', title: 'School Ad — Post 3', meta: 'Advertisement · School Promotion',
+                      caption: '📚 Learning made fun! Creative activities, strong basics and personal attention for every student. 🎨' },
+                    { src: 'post-ads4.webp', title: 'School Ad — Post 4', meta: 'Advertisement · School Promotion',
+                      caption: '🏆 Building confident learners for tomorrow. Limited seats available — contact us to reserve your place! 📞' }
                 ]
             }
         ];
@@ -834,6 +877,8 @@
         const tabsEl = $('#projectTabs');
         const panel = $('#projectPanel');
         let viewList = [];
+        let currentTab = 'all';
+        let currentSub = null;
 
         function countItems(cat) {
             return cat.type === 'posts' ? cat.posts.length : cat.groups.reduce((n, g) => n + g.items.length, 0);
@@ -894,6 +939,18 @@
                 html = '<div class="cat-head"><div><h3>' + esc(cat.label) + '</h3><p class="muted text-sm mt-1">' + esc(cat.desc) + '</p></div></div>';
                 if (cat.type === 'posts') {
                     html += '<div class="grid grid-cols-1 md:grid-cols-2 gap-6">' + cat.posts.map(postHTML).join('') + '</div>';
+                } else if (cat.subTabs) {
+                    if (!cat.groups.some(g => g.id === currentSub)) currentSub = cat.groups[0].id;
+                    const active = cat.groups.find(g => g.id === currentSub) || cat.groups[0];
+                    html += '<div class="subtabs" role="tablist" aria-label="' + esc(cat.label) + ' subjects">' +
+                        cat.groups.map(g => '<button type="button" role="tab" class="subtab-btn" data-sub="' + g.id + '" aria-selected="' + (g.id === active.id) + '">' +
+                            esc(g.title) + (g.comingSoon ? '<span class="soon">Soon</span>' : (g.items.length ? '<span class="n">' + g.items.length + '</span>' : '')) + '</button>').join('') +
+                        '</div>';
+                    if (active.comingSoon || !active.items.length) {
+                        html += '<div class="coming-soon glass">' + esc(active.title) + ' activity sheets are coming soon. Stay tuned!</div>';
+                    } else {
+                        html += '<div class="proj-grid">' + active.items.map(cardHTML).join('') + '</div>';
+                    }
                 } else {
                     cat.groups.forEach(g => {
                         if (g.title) html += '<h4 class="group-title">' + esc(g.title) + '</h4>';
@@ -908,6 +965,7 @@
         }
 
         function switchTab(tab, focusTab) {
+            currentTab = tab;
             renderTabs(tab);
             renderView(tab);
             if (focusTab) { const t = $('#tab-' + tab); if (t) t.focus(); }
@@ -926,6 +984,14 @@
             e.preventDefault();
         });
         panel.addEventListener('click', e => {
+            const sub = e.target.closest('[data-sub]');
+            if (sub) {
+                currentSub = sub.dataset.sub;
+                renderView(currentTab);
+                const t = $('[data-sub="' + currentSub + '"]', panel);
+                if (t) t.focus();
+                return;
+            }
             const go = e.target.closest('[data-go]');
             if (go) { switchTab(go.dataset.go); $('#projects').scrollIntoView(); return; }
             const c = e.target.closest('[data-i]');
